@@ -51,16 +51,10 @@ project "Game"
             "_CRT_SECURE_NO_WARNINGS"
         }
 		
+        -- Copy the runtime DLLs (assimp, irrKlang + plugins) next to the exe,
+        -- so it starts from Visual Studio (F5) or by double-clicking.
         postbuildcommands {
-            --"{COPYFILE} %{wks.location}Assets/Dlls/assimp-vc142-mt.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/assimp-vc142-mt.dll",
-            --"{COPYFILE} %{wks.location}Assets/Dlls/ikpFlac.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/ikpFlac.dll",
-            --"{COPYFILE} %{wks.location}Assets/Dlls/irrKlang.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/irrKlang.dll",
-            --"{COPYFILE} %{wks.location}Assets/Dlls/ikpMP3.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/ikpMP3.dll",
-        
-            --"{COPYFILE} %{wks.location}Assets/Dlls/assimp-vc142-mt.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/assimp-vc142-mt.dll",
-            --"{COPYFILE} %{wks.location}Assets/Dlls/ikpFlac.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/ikpFlac.dll",
-            --"{COPYFILE} %{wks.location}Assets/Dlls/irrKlang.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/irrKlang.dll",
-            --"{COPYFILE} %{wks.location}Assets/Dlls/ikpMP3.dll %{wks.location}Game/build/bin/" .. outputdir .. "/Game/ikpMP3.dll"
+            "{COPY} \"%{wks.location}Assets/Dlls/*.dll\" \"%{cfg.buildtarget.directory}.\""
         }
 
     filter {"configurations:Debug"}

@@ -70,6 +70,12 @@ project "NetServer"
             "_CRT_SECURE_NO_WARNINGS"
         }
 
+        -- Copy the runtime DLLs (assimp, irrKlang + plugins) next to the exe,
+        -- so it starts from Visual Studio (F5) or by double-clicking.
+        postbuildcommands {
+            "{COPY} \"%{wks.location}Assets/Dlls/*.dll\" \"%{cfg.buildtarget.directory}.\""
+        }
+
 
     -- Define a macro/symbol which applies only to debug builds.
     filter {"configurations:Debug"}
